@@ -10,61 +10,52 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Tic-Tac-Game';
-  grid: string[][] = [
-    [" ", " ", " "],
-    [" ", " ", " "],
-    [" ", " ", " "]
-  ];
-  round: string = "X";
-  message: string = "";
+  currentPlayer: string = 'X';
+  board: string[] = ['', '', '', '', '', '', '', '', ''];
+  result: string = '';
 
-  X_Or_O(line: number, cell: number): void {
-    if (this.message === "" && this.grid[line][cell] === " ") {
-        this.grid[line][cell] = this.round;
-        this.round = this.round === "X" ? "O" : "X";
-        this.checkForSequence();
+  get cells(): string[] {
+    return this.board;
+  }
+
+  makeMove(index: number): void {
+    if (this.board[index] === '' && !this.result) {
+      this.board[index] = this.currentPlayer;
+      if (this.checkWinner()) {
+        this.result = `${this.currentPlayer} wins!`;
+      } else if (!this.board.includes('')) {
+        this.result = "It's a draw!";
+      } else {
+        this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
+      }
     }
   }
 
-  resetGame(): void {
-    this.grid = [
-      [" ", " ", " "],
-      [" ", " ", " "],
-      [" ", " ", " "]
-    ];
-    this.round = "X";
-    this.message = "";
-  }
-
-  disableAll(): void {
-    //
-  }
-
-  checkForSequence(): void {
-    const winningCombinations = [
-      [[0, 0], [0, 1], [0, 2]],
-      [[1, 0], [1, 1], [1, 2]],
-      [[2, 0], [2, 1], [2, 2]],
-      [[0, 0], [1, 0], [2, 0]],
-      [[0, 1], [1, 1], [2, 1]],
-      [[0, 2], [1, 2], [2, 2]],
-      [[0, 0], [1, 1], [2, 2]],
-      [[0, 2], [1, 1], [2, 0]]
+  checkWinner(): boolean {
+    const winConditions = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6]
     ];
 
-    for (const combination of winningCombinations) {
-      const [a, b, c] = combination;
-      if (this.grid[a[0]][a[1]] !== " " &&
-          this.grid[a[0]][a[1]] === this.grid[b[0]][b[1]] &&
-          this.grid[a[0]][a[1]] === this.grid[c[0]][c[1]]) {
-        this.message = `${this.grid[a[0]][a[1]]} is the Winner!!!`;
-        return;
+    for (let condition of winConditions) {
+      const [a, b, c] = condition;
+      if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+        return true;
       }
     }
 
-    if (this.grid.flat().every(cell => cell !== " ")) {
-      this.message = "It's a Draw!";
-    }
+    return false;
+  }
+
+  newGame(): void {
+    this.currentPlayer = 'X';
+    this.board = ['', '', '', '', '', '', '', '', ''];
+    this.result = '';
   }
 }

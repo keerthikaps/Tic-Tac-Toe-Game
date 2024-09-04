@@ -1,13 +1,18 @@
 <main class="main">
-  <div id="app">
-    <button (click)="resetGame()" id="reset">Reset Game</button>
-    <div id="board">
-      <div *ngFor="let row of grid; let i = index" class="row">
-        <button *ngFor="let cell of row; let j = index" (click)="X_Or_O(i, j)">
-          {{ cell }}
-        </button>
+  <div class="container">
+    <h1>Tic Tac Toe</h1>
+    <div id="board" class="board">
+      <div *ngFor="let cell of cells; let i = index" class="cell" (click)="makeMove(i)">
+        <img *ngIf="cell == 'X'" src="/dora-group.png" alt="dora-boot" class="cell-image">
+        <img *ngIf="cell == 'O'" src="/tom-and-jerry.png" alt="tom-and-jerry" class="cell-image">
       </div>
     </div>
-    <div id="message">{{ message }}</div>
+    <br>
+    <img *ngIf="result === 'It\'s a draw!'" src="/cheen-tapak-cheen-tapak-dam-dam.gif" alt="cheen-tapak-cheen-tapak-dam-dam">
+    <img *ngIf="result === 'X wins!'" src="/dora-boot.gif" alt="dora-boot">
+    <img *ngIf="result === 'O wins!'" src="/tom-jerry.gif" alt="dora-boot">
+    <div *ngIf="result !== ''" id="result" class="result">{{ result }}</div>
+    <br>
+    <button class="btn" (click)="newGame()">New Game</button>
   </div>
 </main>
